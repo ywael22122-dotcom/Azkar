@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الأذكار والمسابقات</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #f4f7f6; text-align: center; padding: 20px; }
+        .card { background: white; padding: 20px; margin: 15px 0; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        button { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .answer { display: none; margin-top: 10px; color: #e67e22; font-weight: bold; }
+        .refresh-btn { background: #3498db; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <button class="refresh-btn" onclick="updateContent()">🔄 ذكر وسؤال جديد</button>
+
+    <div class="card">
+        <h3>💡 ذكر اليوم</h3>
+        <p id="thikr-text">--</p>
+    </div>
+
+    <div class="card">
+        <h3>❓ سؤال السلسلة</h3>
+        <p id="quiz-question">--</p>
+        <button id="show-ans-btn" onclick="showAnswer()">عرض الإجابة</button>
+        <p id="quiz-answer" class="answer">--</p>
+    </div>
+
+    <script>
+        // -- قائمة الأذكار --
+        const thikrs = [
+            "سبحان الله وبحمده، سبحان الله العظيم",
+            "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",
+            "اللهم صل وسلم على نبينا محمد",
+            "أستغفر الله العظيم وأتوب إليه",
+            "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً"
+        ];
+
+        // -- قائمة الأسئلة والأجوبة --
+        const quizzes = [
+            { q: "ما هي أعظم سورة في القرآن الكريم؟", a: "سورة الفاتحة" },
+            { q: "من هو أول نبي؟", a: "آدم عليه السلام" },
+            { q: "ما هو عدد سور القرآن الكريم؟", a: "114 سورة" },
+            { q: "كم عدد أركان الإسلام؟", a: "خمسة أركان" },
+            { q: "ما هو أول مسجد بُني في الإسلام؟", a: "مسجد قباء" }
+        ];
+
+        // -- وظائف التطبيق --
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function updateContent() {
+            // اختيار ذكر وسؤال عشوائي
+            document.getElementById('thikr-text').innerText = getRandomItem(thikrs);
+            const randomQuiz = getRandomItem(quizzes);
+            document.getElementById('quiz-question').innerText = randomQuiz.q;
+            document.getElementById('quiz-answer').innerText = randomQuiz.a;
+
+            // إخفاء الإجابة القديمة
+            document.getElementById('quiz-answer').style.display = 'none';
+        }
+
+        function showAnswer() {
+            document.getElementById('quiz-answer').style.display = 'block';
+        }
+
+        // تشغيل التحديث عند فتح الصفحة لأول مرة
+        updateContent();
+    </script>
+
+</body>
+</html>
